@@ -290,38 +290,34 @@ excel_type =["vnd.ms-excel","vnd.openxmlformats-officedocument.spreadsheetml.she
 
 uploaded_file = st.sidebar.file_uploader("📂 Upload Your Dataset", type=file_format_type, help="Supported formats: CSV, TXT, XLS, XLSX, ODS, ODT")
 
-if uploaded_file is not None:
 
+if uploaded_file is not None:
     file_type = uploaded_file.type.split("/")[1]
     
     if file_type == "plain":
         seperator = st.sidebar.text_input("🔗 Enter data separator:", max_chars=5, placeholder="e.g., , or ; or |") 
-        data = data(uploaded_file, file_type,seperator)
-
+        data = data(uploaded_file, file_type, seperator)
     elif file_type in excel_type:
         data = data(uploaded_file, file_type)
-
     else:
         data = data(uploaded_file, file_type)
 
-      if st.sidebar.checkbox("🛠️ Apply Preprocessing"):
+    # ✅ Correct indentation starts here
+    if st.sidebar.checkbox("🛠️ Apply Preprocessing"):
         st.info("⚡ Running preprocessing functions...")
-        data = process_data(data)  # Call your preprocessing function
+        data = process_data(data)  # Call your backend preprocessing function
         st.success("✅ Preprocessing completed!")
 
-  if st.sidebar.button("📄 Generate Report"):
-    # Directly use the uploaded/processed DataFrame
-    report_file = generate_eda_report(data)  # your function should accept a DataFrame
+    if st.sidebar.button("📄 Generate Report"):
+        # Directly use the uploaded/processed DataFrame
+        report_file = generate_eda_report(data)  # your function should accept a DataFrame
 
-    # Depending on the return type of generate_eda_report:
-    # Case 1: It returns a file path
-    with open(report_file, "rb") as f:
-        st.download_button("📥 Download Report", data=f, file_name="eda_report.html")
-    
-    # Case 2: It returns bytes or a buffer (like BytesIO)
-    # st.download_button("📥 Download Report", data=report_file, file_name="eda_report.html")
+        # If generate_eda_report returns a file path:
+        with open(report_file, "rb") as f:
+            st.download_button("📥 Download Report", data=f, file_name="eda_report.html")
+        
+        st.success("📄 Report generated successfully!")
 
-    st.success("📄 Report generated!")
 
     
     describe, shape, columns, num_category, str_category, null_values, dtypes, unique, str_category, column_with_null_values = describe(data)
