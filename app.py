@@ -4,12 +4,10 @@ import streamlit as st
 from helper import data, seconddata, match_elements, describe, outliers, drop_items, download_data, filter_data, num_filter_data, rename_columns, clear_image_cache, handling_missing_values, data_wrangling
 import numpy as np
 import pandas as pd
-from flask import Flask, request, jsonify
-import pandas as pd
-import json
-from flask_cors import CORS
-from data_cleaning import process_data
-from eda_report import generate_eda_report
+
+from backend.data_cleaning import process_data
+from backend.eda_report import generate_eda_report
+
 
 st.set_page_config(
      page_title="📊 DataViz Automator",
